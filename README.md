@@ -4,4 +4,4 @@ SENTRA is a browser based sensor calibration simulation for temperature, pressur
 
 The app is a static site. The simulation runs in the visitor's browser and does not use a backend or connect to physical sensors. After the first visit, supported browsers can reopen the app offline using the cached app shell.
 
-The GitHub Pages website will be available at: https://malharacharekar.github.io/sentra-calibration-lab/
+Live website: https://sentra-calibration-lab.netlify.app/
