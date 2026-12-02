@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09111b">
+<meta name="description" content="SENTRA is a live sensor calibration lab simulating temperature, pressure, and flow with automatic drift monitoring and adaptive correction.">
+<meta property="og:title" content="SENTRA | Intelligent Sensor Calibration Lab">
+<meta property="og:description" content="Explore live simulated sensors, multi-point calibration, and automatic drift correction.">
+<meta property="og:type" content="website">
+<link rel="icon" href="./sentra-logo.svg" type="image/svg+xml">
+<link rel="manifest" href="./manifest.webmanifest">
+<title>SENTRA | Intelligent Sensor Calibration Lab</title>
+<style>
+:root{color-scheme:dark;--bg:#09111b;--panel:#14202d;--panel2:#1a2a3a;--ink:#e0eaf5;--muted:#91a1b2;--green:#3bd495;--blue:#53a7ff;--red:#ef6e73;--line:#27394b;--amber:#ffb84d}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -30%,#152a3e 0,var(--bg) 58%);color:var(--ink);font:14px/1.45 "Segoe UI",Inter,system-ui,-apple-system,sans-serif;min-height:100vh}
+.shell{max-width:1600px;margin:auto;padding:24px 28px 18px}.header{display:flex;align-items:center;gap:15px;flex-wrap:wrap}.mark{width:62px;height:62px;flex:none;filter:drop-shadow(0 6px 18px #0006)}.brand{min-width:250px;flex:1}.eyebrow{color:var(--green);font-size:10px;font-weight:800;letter-spacing:.17em;text-transform:uppercase}.title{font-size:clamp(22px,2.4vw,32px);line-height:1.14;margin:3px 0 4px;letter-spacing:-.025em}.subtitle{color:var(--muted);font-size:13px}.tag{border:1px solid #31516a;background:#102437;color:#9acbfa;border-radius:999px;padding:7px 11px;font-size:10px;font-weight:800;letter-spacing:.12em;white-space:nowrap}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin:19px 0 13px}.btn{border:1px solid #385067;background:#172737;color:var(--ink);padding:10px 14px;border-radius:9px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:.15s ease}.btn:hover{border-color:var(--blue);background:#1d3144;transform:translateY(-1px)}.btn.primary{background:linear-gradient(135deg,#16846c,#13715f);border-color:#32b88e;color:white}.btn.primary:hover{background:linear-gradient(135deg,#1a967a,#168269)}.btn:disabled{opacity:.55;cursor:wait;transform:none}.status{display:flex;align-items:center;gap:9px;color:var(--green);font-size:12px;font-weight:700;margin:9px 0 13px}.dot{width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 12px #3bd495aa;animation:pulse 1.6s infinite}.status.paused{color:var(--amber)}.status.paused .dot{background:var(--amber);box-shadow:0 0 12px #ffb84d88;animation:none}@keyframes pulse{50%{opacity:.42;transform:scale(.82)}}
+.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-bottom:12px}.summary-item{background:linear-gradient(180deg,#1a2a3a,#14202d);border:1px solid #223649;border-radius:10px;padding:12px 15px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:8px}.summary-label{color:var(--muted);font-size:10px;font-weight:800;letter-spacing:.1em}.summary-value{font-size:13px;font-weight:800;text-align:right}
+.sensors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.card{background:linear-gradient(180deg,#162433,#121e2a);border:1px solid #23384a;border-radius:13px;padding:15px;min-width:0;box-shadow:0 10px 32px #0002}.card-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}.sensor-name{color:var(--blue);font-weight:800;font-size:11px;letter-spacing:.035em;text-transform:uppercase}.healthy{font-size:9px;color:var(--green);border:1px solid #24604f;background:#12352f;border-radius:99px;padding:4px 7px;white-space:nowrap}.healthy.alert{color:var(--amber);border-color:#735b2c;background:#3a2e18}.reading{font-size:clamp(28px,3vw,38px);font-weight:750;letter-spacing:-.04em;margin:10px 0 5px;font-variant-numeric:tabular-nums}.reading small{font-size:.48em;color:#b9c8d8;font-weight:600;letter-spacing:0}.readings-row{display:flex;flex-wrap:wrap;gap:6px 16px;color:#cbd7e4;font-size:11px}.reading-label{color:var(--muted);font-size:9px;font-weight:700;letter-spacing:.05em}.error-line{font-size:11px;margin-top:8px}.error-line strong{color:#fff}.target{color:var(--muted);margin-left:10px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:11px 0 8px}.metric{background:#0d1924;border-radius:7px;padding:7px 8px;min-width:0}.metric-label{display:block;color:var(--muted);font-size:9px;margin-bottom:2px}.metric-value{font-size:11px;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.model{font:10px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;color:#b3c2d2;background:#0d1924;padding:7px 8px;border-radius:7px;overflow-wrap:anywhere}.chart-wrap{margin-top:10px;background:#0c1723;border-radius:9px;padding:10px 9px 6px}.chart-head{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:0 2px 4px}.chart-title{font-size:9px;color:var(--muted);font-weight:800;letter-spacing:.08em}.legend{display:flex;gap:9px;flex-wrap:wrap}.legend span{font-size:9px;color:#cbd7e4;display:flex;align-items:center;gap:4px}.swatch{width:12px;height:2px;border-radius:2px;display:inline-block}.chart{width:100%;height:190px;display:block}
+.monitor{margin-top:14px}.monitor-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}.monitor-title{font-size:11px;color:var(--blue);font-weight:800;letter-spacing:.08em}.monitor-sub{font-size:10px;color:var(--muted)}.events{background:#14202d;border:1px solid #223649;border-radius:10px;min-height:90px;max-height:150px;overflow:auto;padding:9px 12px;font:11px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;color:#d3dfeb}.event{display:flex;gap:10px}.event time{color:#9babbb;flex:none}.event.recal{color:var(--amber)}.foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:11px;color:var(--muted);font-size:10px}.foot strong{color:#b9c8d8}.record-note{color:#77cbb1}.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,20px);opacity:0;pointer-events:none;background:#19364a;border:1px solid #31516a;border-radius:10px;padding:10px 14px;box-shadow:0 8px 30px #0008;transition:.2s;z-index:5;font-size:12px}.toast.show{opacity:1;transform:translate(-50%,0)}
+.site-nav{display:flex;align-items:center;gap:16px;border-top:1px solid #223649;border-bottom:1px solid #223649;padding:10px 2px;margin-top:14px}.site-nav a{color:#b9c8d8;text-decoration:none;font-size:11px;font-weight:700}.site-nav a:hover{color:var(--green)}.site-nav .nav-note{margin-left:auto;color:var(--muted);font-size:10px}
+.how{margin-top:24px;padding:20px;background:linear-gradient(135deg,#122232,#0e1924);border:1px solid #223649;border-radius:13px}.how h2{margin:0;font-size:18px;letter-spacing:-.02em}.how-intro{color:var(--muted);font-size:12px;margin:5px 0 14px}.how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.how-card{background:#14202d;border:1px solid #23384a;border-radius:10px;padding:13px}.how-card b{display:block;color:#dce8f4;font-size:12px;margin-bottom:5px}.how-card p{margin:0;color:var(--muted);font-size:11px;line-height:1.55}.step-no{color:var(--green);font:800 10px ui-monospace,monospace;margin-bottom:6px}.web-foot{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:16px;padding-top:12px;border-top:1px solid #223649;color:var(--muted);font-size:10px}.web-foot a{color:#9acbfa;text-decoration:none}.web-foot a:hover{color:var(--green)}
+@media(max-width:1120px){.sensors{grid-template-columns:1fr}.chart{height:230px}.card{padding:17px}.reading{font-size:38px}.summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.shell{padding:16px 12px}.tag{margin-left:76px}.summary{grid-template-columns:1fr 1fr;gap:6px}.summary-item{padding:9px;display:block}.summary-value{text-align:left;margin-top:2px}.actions{display:grid;grid-template-columns:repeat(2,1fr)}.btn{padding:10px 8px}.header{gap:10px}.mark{width:54px;height:54px}.brand{min-width:190px}.subtitle{font-size:11px}.chart{height:205px}.legend{gap:6px}}
+@media(max-width:700px){.how-grid{grid-template-columns:1fr}.site-nav{gap:12px}.site-nav .nav-note{font-size:9px}}
+</style>
+</head>
+<body>
+<main class="shell">
+  <header class="header">
+    <svg class="mark" viewBox="0 0 128 128" role="img" aria-label="SENTRA logo">
+      <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#142b40"/><stop offset="1" stop-color="#09111b"/></linearGradient><linearGradient id="signal"><stop stop-color="#53a7ff"/><stop offset="1" stop-color="#3bd495"/></linearGradient></defs>
+      <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#bg)" stroke="#28465d" stroke-width="2"/><circle cx="64" cy="64" r="45" fill="none" stroke="#53a7ff" stroke-width="4"/><circle cx="64" cy="64" r="32" fill="none" stroke="#31516a" stroke-width="2"/><path d="M23 64h17l7-12 11 26 11-30 9 16h27" fill="none" stroke="url(#signal)" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="64" cy="64" r="5" fill="#e0eaf5" stroke="#3bd495" stroke-width="3"/>
+    </svg>
+    <div class="brand"><div class="eyebrow">SENTRA &nbsp;/&nbsp; SENSOR INTELLIGENCE</div><h1 class="title">Intelligent Sensor Calibration Lab</h1><div class="subtitle">Automated temperature, pressure, and flow with adaptive drift correction.</div></div>
+    <div class="tag">LIVE WEB LAB · OFFLINE READY</div>
+  </header>
+  <nav class="site-nav" aria-label="Website navigation"><a href="#live-lab">Live lab</a><a href="#how-it-works">How it works</a><span class="nav-note">Runs in your browser · no physical sensors required</span></nav>
+  <div class="actions">
+    <button class="btn" id="pauseBtn" type="button">Pause live feed</button>
+    <button class="btn" id="resetBtn" type="button">New simulation</button>
+    <button class="btn primary" id="recordBtn" type="button">Start CSV file recording</button>
+    <button class="btn" id="exportBtn" type="button">Export CSV</button>
+  </div>
+  <div class="status" id="status"><span class="dot"></span><span id="statusText">Starting automatic calibration…</span></div>
+  <section class="summary" id="live-lab" aria-label="System summary">
+    <div class="summary-item"><span class="summary-label">LIVE CYCLES</span><span class="summary-value" id="cycles">0</span></div>
+    <div class="summary-item"><span class="summary-label">AUTO REFITS</span><span class="summary-value" id="refits">0</span></div>
+    <div class="summary-item"><span class="summary-label">ACTIVE STREAMS</span><span class="summary-value">Temperature · Pressure · Flow</span></div>
+    <div class="summary-item"><span class="summary-label">CALIBRATION</span><span class="summary-value">9 fit + 7 validation points / sensor</span></div>
+  </section>
+  <section class="sensors" id="sensorGrid" aria-label="Live sensor panels"></section>
+  <section class="monitor">
+    <div class="monitor-head"><div class="monitor-title">AUTOMATIC DRIFT MONITOR</div><div class="monitor-sub">Reference checks · rolling error watch · adaptive correction</div></div>
+    <div class="events" id="events" aria-live="polite"></div>
+  </section>
+  <section class="how" id="how-it-works">
+    <h2>Calibration that adapts as sensors drift.</h2>
+    <p class="how-intro">A live, fully simulated demonstration of a practical sensor calibration workflow.</p>
+    <div class="how-grid">
+      <article class="how-card"><div class="step-no">01 / MULTI-POINT FIT</div><b>Learn the sensor response</b><p>Nine reference measurements fit a linear correction model for each instrument. Seven independent points validate the fit.</p></article>
+      <article class="how-card"><div class="step-no">02 / LIVE MONITOR</div><b>Track every reading</b><p>Temperature, pressure, and flow update each second. Raw, reference, and corrected values appear beside live error metrics.</p></article>
+      <article class="how-card"><div class="step-no">03 / ADAPTIVE CORRECTION</div><b>Refit when drift grows</b><p>A rolling reference check watches error. If it crosses the threshold, the app recalibrates and records the event automatically.</p></article>
+    </div>
+  </section>
+  <footer class="web-foot"><span>SENTRA · VERSION 1.0.0 · All sensor values are simulated.</span><span>Need a permanent record? Choose <strong>Start CSV file recording</strong> or export the current run.</span><a href="#live-lab">Back to live lab ↑</a></footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+"use strict";
+const COLORS={raw:"#ef6e73",reference:"#53a7ff",corrected:"#3bd495",grid:"#27394b",muted:"#91a1b2",ink:"#e0eaf5"};
+const DEFINITIONS={
+  temperature:{key:"temperature",name:"Temperature",instrument:"Thermocouple T-101",unit:"°C",target:70,offset:2.2,gain:.035,noise:.35,drift:.025,range:[0,120],rate:.045,processNoise:.32},
+  pressure:{key:"pressure",name:"Pressure",instrument:"Pressure Transmitter P-204",unit:"kPa",target:150,offset:-4.5,gain:.045,noise:.7,drift:.07,range:[20,300],rate:.12,processNoise:.72},
+  flow:{key:"flow",name:"Flow",instrument:"Flow Meter F-309",unit:"L/min",target:55,offset:1.8,gain:-.04,noise:.45,drift:.035,range:[5,100],rate:.09,processNoise:.48}
+};
+const SENSOR_KEYS=Object.keys(DEFINITIONS);
+const HEADER=["timestamp","cycle","sensor","target","reference","raw","corrected","absolute_error","error_percent","adaptive_recalibration","slope","intercept"];
+let sim, timer=null, paused=false, rows=[], events=[], diskHandle=null, writeQueue=Promise.resolve(), toastTimer=null;
+const $=id=>document.getElementById(id);
+
+function makeRng(seed){let a=seed>>>0,spare=null;return {uniform(){a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;},gaussian(){if(spare!==null){const v=spare;spare=null;return v;}let u=0,v=0;while(!u)u=this.uniform();while(!v)v=this.uniform();const mag=Math.sqrt(-2*Math.log(u));spare=mag*Math.sin(2*Math.PI*v);return mag*Math.cos(2*Math.PI*v);}}}
+function fit(x,y){const xm=x.reduce((a,b)=>a+b,0)/x.length,ym=y.reduce((a,b)=>a+b,0)/y.length;let den=0,num=0;for(let i=0;i<x.length;i++){den+=(x[i]-xm)**2;num+=(x[i]-xm)*(y[i]-ym);}const slope=num/den;return{slope,intercept:ym-slope*xm,correct:v=>slope*v+ym-slope*xm};}
+function metrics(ref,measured){const errors=ref.map((v,i)=>v-measured[i]),mae=errors.reduce((s,v)=>s+Math.abs(v),0)/Math.max(1,errors.length),rmse=Math.sqrt(errors.reduce((s,v)=>s+v*v,0)/Math.max(1,errors.length));return{mae,rmse};}
+function formatTime(date=new Date()){return date.toLocaleTimeString([], {hour12:false});}
+function safeNum(n,digits=2){return Number.isFinite(n)?n.toFixed(digits):"—";}
+function makeSensor(def,rng){return{def,driftNow:0,read(value){const output=value*(1+def.gain)+def.offset+this.driftNow+rng.gaussian()*def.noise;this.driftNow+=def.drift;return output;}};}
+function initSimulation(){
+  const seed=(Date.now()^Math.floor(Math.random()*0xffffffff))>>>0,rng=makeRng(seed),sensors={},truths={},models={},validation={},monitors={},histories={},errors={};
+  for(const key of SENSOR_KEYS){const d=DEFINITIONS[key],sensor=makeSensor(d,rng),[lo,hi]=d.range,span=hi-lo;sensors[key]=sensor;truths[key]=d.target;histories[key]=[];errors[key]=[];
+    const refs=Array.from({length:9},(_,i)=>lo+span*i/8+(rng.uniform()*2-1)*span*.003),raw=refs.map(v=>sensor.read(v));models[key]=fit(raw,refs);
+    const testRefs=Array.from({length:7},(_,i)=>lo+span*(i+.5)/7),testRaw=testRefs.map(v=>sensor.read(v)),testCorrected=testRaw.map(v=>models[key].correct(v));validation[key]=metrics(testRefs,testCorrected);
+    monitors[key]={raw:[],refs:[],threshold:span*.005};
+  }
+  sim={rng,sensors,truths,models,validation,monitors,histories,errors,cycle:0,refits:0};
+  rows=[];events=[];renderCards();renderEvents();$("cycles").textContent="0";$("refits").textContent="0";
+  for(const key of SENSOR_KEYS)drawChart(key,[]);
+  setStatus("● LIVE · initial multi-point calibration complete");
+}
+function renderCards(){
+  $("sensorGrid").innerHTML=SENSOR_KEYS.map(key=>{const d=DEFINITIONS[key];return `<article class="card" id="card-${key}">
+    <div class="card-head"><div class="sensor-name">${d.name} &nbsp;·&nbsp; ${d.instrument}</div><span class="healthy" id="badge-${key}">IN TOLERANCE</span></div>
+    <div class="reading" id="value-${key}">— <small>${d.unit}</small></div>
+    <div class="readings-row"><span><span class="reading-label">RAW</span> <b id="raw-${key}">—</b></span><span><span class="reading-label">REF</span> <b id="ref-${key}">—</b></span></div>
+    <div class="error-line">Error <strong id="error-${key}">—</strong><span class="target">Target <b>${d.target.toFixed(1)} ${d.unit}</b></span></div>
+    <div class="metrics"><div class="metric"><span class="metric-label">VALIDATION MAE</span><span class="metric-value" id="vmae-${key}">—</span></div><div class="metric"><span class="metric-label">LIVE MAE</span><span class="metric-value" id="lmae-${key}">—</span></div><div class="metric"><span class="metric-label">LIVE RMSE</span><span class="metric-value" id="rmse-${key}">—</span></div></div>
+    <div class="model" id="model-${key}">Correction model awaiting data</div>
+    <div class="chart-wrap"><div class="chart-head"><span class="chart-title">LIVE TREND · LAST 60 SAMPLES</span><div class="legend"><span><i class="swatch" style="background:${COLORS.raw}"></i>raw</span><span><i class="swatch" style="background:${COLORS.reference}"></i>reference</span><span><i class="swatch" style="background:${COLORS.corrected}"></i>corrected</span></div></div><canvas class="chart" id="chart-${key}" aria-label="${d.name} live trend"></canvas></div>
+  </article>`;}).join("");
+}
+function setStatus(text,pausedState=false){$("statusText").textContent=text;$("status").classList.toggle("paused",pausedState);}
+function showToast(text){const el=$("toast");el.textContent=text;el.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove("show"),2600);}
+function escapeCsv(value){const s=String(value);return/[",\r\n]/.test(s)?'"'+s.replaceAll('"','""')+'"':s;}
+function rowToCsv(row){return row.map(escapeCsv).join(",");}
+function csvText(){return HEADER.join(",")+"\r\n"+rows.map(rowToCsv).join("\r\n")+"\r\n";}
+function appendToDisk(handle,lines){writeQueue=writeQueue.then(async()=>{const file=await handle.getFile(),stream=await handle.createWritable({keepExistingData:true});await stream.seek(file.size);await stream.write(lines.join("\r\n")+"\r\n");await stream.close();}).catch(err=>{diskHandle=null;$("recordBtn").textContent="Start CSV file recording";$("recordBtn").classList.remove("primary");$("recordNote").textContent="Live in browser · file recording stopped";showToast("CSV file recording stopped: "+err.message);});}
+async function startDiskRecording(){
+  if(!window.showSaveFilePicker){showToast("This browser can export CSV, but does not support automatic file recording. Use Export CSV.");return;}
+  try{const handle=await window.showSaveFilePicker({suggestedName:"sentra_sensor_readings.csv",types:[{description:"CSV readings",accept:{"text/csv":[".csv"]}}]});const stream=await handle.createWritable();await stream.write(csvText());await stream.close();diskHandle=handle;$("recordBtn").textContent="Stop CSV recording";$("recordBtn").classList.add("primary");$("recordNote").textContent="Recording every live cycle to the selected CSV file";showToast("CSV recording started; current readings were included.");}catch(err){if(err.name!=="AbortError")showToast("Could not start file recording: "+err.message);}
+}
+async function stopDiskRecording(){const handle=diskHandle;diskHandle=null;await writeQueue;$("recordBtn").textContent="Start CSV file recording";$("recordBtn").classList.remove("primary");$("recordNote").textContent="Session readings are held in browser memory until exported.";if(handle)showToast("CSV recording stopped.");}
+function updateSensor(key,reading){const d=DEFINITIONS[key],unit=d.unit;$("value-"+key).innerHTML=`${safeNum(reading.corrected)} <small>${unit}</small>`;$("raw-"+key).textContent=`${safeNum(reading.raw)} ${unit}`;$("ref-"+key).textContent=`${safeNum(reading.reference)} ${unit}`;$("error-"+key).textContent=`${safeNum(reading.error)} ${unit} (${safeNum(reading.percent)}%)`;
+  $("vmae-"+key).textContent=`${safeNum(sim.validation[key].mae,3)} ${unit}`;$("lmae-"+key).textContent=`${safeNum(reading.live.mae,3)} ${unit}`;$("rmse-"+key).textContent=`${safeNum(reading.live.rmse,3)} ${unit}`;$("model-"+key).textContent=`reference = ${reading.model.slope.toFixed(5)} × raw + ${reading.model.intercept.toFixed(4)}`;
+  const badge=$("badge-"+key);badge.textContent=reading.recalibrated?"AUTO-RECALIBRATED":"IN TOLERANCE";badge.classList.toggle("alert",reading.recalibrated);drawChart(key,sim.histories[key]);
+}
+function step(){if(paused)return;sim.cycle++;const now=new Date(),timestamp=formatTime(now),refitNames=[];for(const key of SENSOR_KEYS){const d=DEFINITIONS[key],span=d.range[1]-d.range[0];sim.truths[key]+=((d.target-sim.truths[key])*d.rate+sim.rng.gaussian()*d.processNoise);sim.truths[key]=Math.max(d.range[0],Math.min(d.range[1],sim.truths[key]));const reference=sim.truths[key],raw=sim.sensors[key].read(reference),monitor=sim.monitors[key];monitor.raw.push(raw);monitor.refs.push(reference);if(monitor.raw.length>8){monitor.raw.shift();monitor.refs.shift();}
+    let before=monitor.raw.map(v=>sim.models[key].correct(v)),rolling=metrics(monitor.refs,before),recalibrated=false;if(monitor.raw.length>=3&&rolling.mae>monitor.threshold){sim.models[key]=fit(monitor.raw.slice(),monitor.refs.slice());recalibrated=true;sim.refits++;refitNames.push(d.name);}
+    const model=sim.models[key],corrected=model.correct(raw),error=Math.abs(reference-corrected),percent=Math.abs(reference)>1e-9?error/Math.abs(reference)*100:0,history=sim.histories[key];history.push({reference,raw,corrected});if(history.length>60)history.shift();const e=sim.errors[key];e.push({reference,corrected});if(e.length>60)e.shift();const live=metrics(e.map(x=>x.reference),e.map(x=>x.corrected));
+    updateSensor(key,{reference,raw,corrected,error,percent,live,model,recalibrated});rows.push([timestamp,sim.cycle,key,d.target.toFixed(5),reference.toFixed(5),raw.toFixed(5),corrected.toFixed(5),error.toFixed(5),percent.toFixed(5),recalibrated,model.slope.toFixed(8),model.intercept.toFixed(8)]);
+  }
+  $("cycles").textContent=sim.cycle.toLocaleString();$("refits").textContent=sim.refits.toLocaleString();events.unshift({timestamp,text:refitNames.length?"AUTO-RECALIBRATED: "+refitNames.join(", "):"All sensors within calibration tolerance",recal:refitNames.length>0});events=events.slice(0,10);renderEvents();if(diskHandle)appendToDisk(diskHandle,rows.slice(-3).map(rowToCsv));if(refitNames.length)setStatus("↻ AUTO-RECALIBRATED · "+refitNames.join(", "));else setStatus("● LIVE · all three sensor streams updating every second");
+}
+function renderEvents(){$("events").innerHTML=events.map(e=>`<div class="event ${e.recal?"recal":""}"><time>${e.timestamp}</time><span>${e.text}</span></div>`).join("")||"<span style='color:var(--muted)'>Waiting for first reference checks…</span>";}
+function drawChart(key,history){const canvas=$("chart-"+key);if(!canvas)return;const rect=canvas.getBoundingClientRect();if(rect.width<2)return;const dpr=window.devicePixelRatio||1,w=rect.width,h=rect.height;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr);const ctx=canvas.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,w,h);const left=42,right=w-8,top=9,bottom=h-21;if(!history.length){ctx.fillStyle=COLORS.muted;ctx.font="12px Segoe UI";ctx.fillText("Waiting for live samples…",left,30);return;}
+  let vals=[];for(const p of history)vals.push(p.raw,p.reference,p.corrected);let low=Math.min(...vals),high=Math.max(...vals);if(high-low<1e-9)high=low+1;const pad=(high-low)*.13;low-=pad;high+=pad;ctx.font="10px Segoe UI";ctx.textAlign="right";ctx.textBaseline="middle";for(const f of [0,.5,1]){const y=bottom-f*(bottom-top);ctx.strokeStyle=COLORS.grid;ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(left,y);ctx.lineTo(right,y);ctx.stroke();ctx.fillStyle=COLORS.muted;ctx.fillText((low+f*(high-low)).toFixed(1),left-6,y);}
+  for(const [series,color] of [["raw",COLORS.raw],["reference",COLORS.reference],["corrected",COLORS.corrected]]){ctx.beginPath();ctx.strokeStyle=color;ctx.lineWidth=2;ctx.lineJoin="round";ctx.lineCap="round";history.forEach((p,i)=>{const x=left+(history.length<2?0:i*(right-left)/(history.length-1)),y=bottom-(p[series]-low)/(high-low)*(bottom-top);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();}ctx.textAlign="left";ctx.textBaseline="alphabetic";ctx.fillStyle=COLORS.muted;ctx.fillText("older",left,h-4);ctx.textAlign="right";ctx.fillText("now",right,h-4);
+}
+function setPaused(next){paused=next;$("pauseBtn").textContent=paused?"Resume live feed":"Pause live feed";if(paused)setStatus("Ⅱ PAUSED · current readings are retained",true);else setStatus("● LIVE · all three sensor streams updating every second");}
+async function resetSimulation(){if(!confirm("Start a fresh simulated run? The current run stays available in its CSV export."))return;if(diskHandle)await stopDiskRecording();paused=false;$("pauseBtn").textContent="Pause live feed";initSimulation();}
+function exportCsv(){if(!rows.length){showToast("No readings to export yet.");return;}const blob=new Blob(["\ufeff",csvText()],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`sentra_sensor_readings_${new Date().toISOString().replace(/[:.]/g,"-")}.csv`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast("CSV exported with "+rows.length.toLocaleString()+" sensor readings.");}
+function start(){initSimulation();timer=setInterval(step,1000);step();window.addEventListener("resize",()=>SENSOR_KEYS.forEach(key=>drawChart(key,sim.histories[key])));$("pauseBtn").addEventListener("click",()=>setPaused(!paused));$("resetBtn").addEventListener("click",resetSimulation);$("exportBtn").addEventListener("click",exportCsv);$("recordBtn").addEventListener("click",()=>diskHandle?stopDiskRecording():startDiskRecording());}
+start();
+</script>
+<script>if("serviceWorker" in navigator&&location.protocol.startsWith("http")){window.addEventListener("load",()=>navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));}</script>
+</body>
+</html>
