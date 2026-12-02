@@ -1,7 +1,7 @@
 # SENTRA website package
 
-This is a static website package. `index.html` is the live browser app; the simulation, calibration, charts, and CSV tools run on the visitor's device. It does not need a backend or build step.
+SENTRA is a browser based sensor calibration simulation for temperature, pressure, and flow. It demonstrates live readings, simulated sensor drift, regression based multi point calibration, adaptive correction, monitoring charts, validation metrics, and CSV export.
 
-The web app can be hosted on any static HTTPS host. `manifest.webmanifest` and `service-worker.js` let the site cache its app shell after the first visit, so the simulator can be reopened offline in a supported browser.
+The app is a static site. The simulation runs in the visitor's browser and does not use a backend or connect to physical sensors. After the first visit, supported browsers can reopen the app offline using the cached app shell.
 
-Publishing needs a hosting account and a destination URL. A GitHub Pages deployment is prepared as an option, but no repository has been created or published yet. The simulation contains no secrets or external data connections; publishing would make the source and the simulated dashboard public.
+The GitHub Pages website will be available at: https://malharacharekar.github.io/sentra-calibration-lab/
